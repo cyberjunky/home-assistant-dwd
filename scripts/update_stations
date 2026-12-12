@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Generate the bundled station list from the DWD catalogs."""
+
+import datetime as dt
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import override
+from urllib.request import urlopen
+
+OPEN_DATA = "https://opendata.dwd.de/weather"
+CATALOG = "https://www.dwd.de/DE/leistungen"
+OUTPUT = Path(__file__).parent.parent / "custom_components/dwd/stations.json"
+
+CATALOG_LINE = re.compile(r" *(\S+) +\S+ +(\S.*?) +(-?\d+\.\d+) +(-?\d+\.\d+) +(-?\d+)\s*")
+
+
+def fetch(url: str) -> str:
+    """Download a document."""
+    with urlopen(url, timeout=120) as response:
+        return response.read().decode("iso-8859-1")
+
+
+def degrees(text: str) -> float:
+    """Convert the catalog's degrees.minutes to decimal degrees."""
+    whole, minutes = text.split(".")
+    value = abs(int(whole)) + int(minutes) / 60
+    return round(-value if whole.startswith("-") else value, 3)
+
+
+def beautify(name: str) -> str:
+    """Turn the uppercase words of a name into title case."""
+    return re.sub(r"[^\W\d_]{2,}", lambda word: word[0].capitalize(), name)
+
+
+class StationLexicon(HTMLParser):
+    """Collect the rows of the Stationslexikon."""
+
+    def __init__(self) -> None:
+        """Initialize the parser."""
+        super().__init__()
+        self.rows: list[list[str]] = []
+
+    @override
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self.rows.append([])
+        elif tag == "td" and self.rows:
+            self.rows[-1].append("")
+
+    @override
+    def handle_data(self, data: str) -> None:
+        if self.rows and self.rows[-1]:
+            self.rows[-1][-1] += data.strip()
+
+
+def lexicon() -> dict[str, tuple[str, float, float, float]]:
+    """Return the active stations, with better names and coordinates than the catalog."""
+    parser = StationLexicon()
+    parser.feed(
+        fetch(f"{CATALOG}/klimadatendeutschland/statliste/statlex_html.html?view=nasPublication")
+    )
+    recently = dt.date.today() - dt.timedelta(days=7)
+    stations = {}
+    for row in parser.rows:
+        if len(row) < 11 or row[2] not in ("SY", "TU") or not all(row[3:7]):
+            continue
+        if dt.datetime.strptime(row[10], "%d.%m.%Y").date() > recently:
+            stations[row[3]] = (row[0], float(row[4]), float(row[5]), float(row[6]))
+    return stations
+
+
+def main() -> None:
+    """Write every station that has a forecast or measurements."""
+    measures = set(
+        re.findall(r'href="(\w+?)_*-BEOB\.csv"', fetch(f"{OPEN_DATA}/weather_reports/poi/"))
+    )
+    forecasts = set(
+        re.findall(
+            r'href="(\w+)/"', fetch(f"{OPEN_DATA}/local_forecasts/mos/MOSMIX_L/single_stations/")
+        )
+    )
+    known = lexicon()
+    stations = {}
+    for line in fetch(
+        f"{CATALOG}/met_verfahren_mosmix/mosmix_stationskatalog.cfg?view=nasPublication"
+    ).splitlines():
+        if not (match := CATALOG_LINE.fullmatch(line)):
+            continue
+        station_id, name, latitude, longitude, elevation = match.groups()
+        if station_id in measures | forecasts:
+            details = known.get(
+                station_id,
+                (beautify(name), degrees(latitude), degrees(longitude), float(elevation)),
+            )
+            stations[station_id] = [station_id, *details, station_id in measures]
+
+    if len(stations) < 5000:
+        raise SystemExit(f"Only found {len(stations)} stations, did a source change?")
+    rows = ",\n".join(json.dumps(stations[key], ensure_ascii=False) for key in sorted(stations))
+    OUTPUT.write_text(f"[\n{rows}\n]\n", encoding="utf-8")
+    print(
+        f"{len(stations)} stations, {sum(row[-1] for row in stations.values())} with measurements"
+    )
+
+
+if __name__ == "__main__":
+    main()

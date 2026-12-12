@@ -1,0 +1,7 @@
+# Minimal configuration for the development container.
+default_config:
+
+logger:
+  default: info
+  logs:
+    custom_components.dwd: debug

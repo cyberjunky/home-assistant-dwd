@@ -1,0 +1,62 @@
+{
+  "entity": {
+    "sensor": {
+      "cloud_base": {
+        "default": "mdi:cloud-arrow-up-outline"
+      },
+      "cloud_coverage": {
+        "default": "mdi:cloud-percent"
+      },
+      "fog_probability": {
+        "default": "mdi:weather-fog"
+      },
+      "forecast_issued": {
+        "default": "mdi:calendar-clock"
+      },
+      "freezing_rain_probability": {
+        "default": "mdi:snowflake-alert"
+      },
+      "global_radiation": {
+        "default": "mdi:sun-wireless"
+      },
+      "ground_temperature": {
+        "default": "mdi:thermometer-low"
+      },
+      "measured": {
+        "default": "mdi:clock-check-outline"
+      },
+      "next_precipitation": {
+        "default": "mdi:weather-rainy"
+      },
+      "precipitation_probability": {
+        "default": "mdi:weather-rainy"
+      },
+      "snow_depth": {
+        "default": "mdi:snowflake"
+      },
+      "snow_probability": {
+        "default": "mdi:weather-snowy"
+      },
+      "sunshine": {
+        "default": "mdi:weather-sunny"
+      },
+      "thunderstorm_probability": {
+        "default": "mdi:weather-lightning"
+      },
+      "visibility": {
+        "default": "mdi:eye"
+      },
+      "water_temperature": {
+        "default": "mdi:thermometer-water"
+      },
+      "wind_gust": {
+        "default": "mdi:weather-windy"
+      }
+    }
+  },
+  "services": {
+    "get_forecasts_extra": {
+      "service": "mdi:weather-cloudy-clock"
+    }
+  }
+}

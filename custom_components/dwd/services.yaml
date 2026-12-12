@@ -1,0 +1,15 @@
+get_forecasts_extra:
+  target:
+    entity:
+      domain: weather
+      integration: dwd
+  fields:
+    type:
+      required: true
+      default: hourly
+      selector:
+        select:
+          options:
+            - hourly
+            - daily
+          translation_key: forecast_type

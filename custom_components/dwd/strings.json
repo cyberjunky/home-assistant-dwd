@@ -1,0 +1,164 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This station is already configured.",
+      "reconfigure_successful": "The station was changed."
+    },
+    "error": {
+      "cannot_connect": "The DWD server could not be reached. Try again later.",
+      "invalid_station_id": "A station ID has 3 to 5 letters and digits, for example 10738.",
+      "station_not_found": "DWD has no measurements and no forecast for this station."
+    },
+    "step": {
+      "user": {
+        "title": "Find a station",
+        "description": "Choose the location you want the weather for. The next step lists the stations around it.\n\nThe data comes from the open data server of Deutscher Wetterdienst and is subject to [its terms of use]({terms_url}).",
+        "data": {
+          "location": "Location"
+        },
+        "data_description": {
+          "location": "Only used to find nearby stations. It is not stored or sent to DWD."
+        }
+      },
+      "reconfigure": {
+        "title": "Find another station",
+        "description": "Choose the location you want the weather for. The next step lists the stations around it.\n\nThe data comes from the open data server of Deutscher Wetterdienst and is subject to [its terms of use]({terms_url}).",
+        "data": {
+          "location": "Location"
+        },
+        "data_description": {
+          "location": "Only used to find nearby stations. It is not stored or sent to DWD."
+        }
+      },
+      "station": {
+        "title": "Choose a station",
+        "description": "The best match is preselected, based on distance, elevation and whether the station measures the weather or only has a forecast.",
+        "data": {
+          "station_id": "Station"
+        },
+        "data_description": {
+          "station_id": "Pick a station from the list, or enter the ID of any other DWD station."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "current_weather": "Source of the current weather"
+        },
+        "data_description": {
+          "current_weather": "Applies to the weather entity. The sensors always show what the station measured."
+        }
+      }
+    }
+  },
+  "selector": {
+    "current_weather": {
+      "options": {
+        "automatic": "Measurements, completed with the forecast",
+        "measurement": "Only measurements",
+        "forecast": "Only the forecast"
+      }
+    },
+    "forecast_type": {
+      "options": {
+        "daily": "Daily",
+        "hourly": "Hourly"
+      }
+    },
+    "station": {
+      "options": {
+        "forecast_only": "forecast only"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cloud_base": {
+        "name": "Cloud base"
+      },
+      "cloud_coverage": {
+        "name": "Cloud coverage"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "fog_probability": {
+        "name": "Fog probability"
+      },
+      "forecast_issued": {
+        "name": "Forecast issued"
+      },
+      "freezing_rain_probability": {
+        "name": "Freezing rain probability"
+      },
+      "global_radiation": {
+        "name": "Global radiation"
+      },
+      "ground_temperature": {
+        "name": "Ground temperature"
+      },
+      "measured": {
+        "name": "Last measurement"
+      },
+      "next_precipitation": {
+        "name": "Next precipitation"
+      },
+      "precipitation": {
+        "name": "Precipitation last hour"
+      },
+      "precipitation_24h": {
+        "name": "Precipitation last 24 hours"
+      },
+      "precipitation_next_24h": {
+        "name": "Precipitation next 24 hours"
+      },
+      "precipitation_probability": {
+        "name": "Precipitation probability"
+      },
+      "snow_depth": {
+        "name": "Snow depth"
+      },
+      "snow_probability": {
+        "name": "Snow probability"
+      },
+      "sunshine": {
+        "name": "Sunshine last hour"
+      },
+      "thunderstorm_probability": {
+        "name": "Thunderstorm probability"
+      },
+      "visibility": {
+        "name": "Visibility"
+      },
+      "water_temperature": {
+        "name": "Water temperature"
+      },
+      "wind_gust": {
+        "name": "Wind gust"
+      }
+    }
+  },
+  "exceptions": {
+    "station_not_found": {
+      "message": "DWD has no measurements and no forecast for station {station_id}."
+    },
+    "update_failed": {
+      "message": "Could not get the measurements and the forecast of station {station_id} from DWD."
+    }
+  },
+  "services": {
+    "get_forecasts_extra": {
+      "name": "Get extra forecast data",
+      "description": "Retrieves forecast values that the regular weather forecast does not have, such as sunshine, global radiation and the probability of thunderstorms.",
+      "fields": {
+        "type": {
+          "name": "Forecast type",
+          "description": "Whether to return values per hour or per day."
+        }
+      }
+    }
+  }
+}

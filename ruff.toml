@@ -1,0 +1,35 @@
+line-length = 100
+target-version = "py314"
+extend-include = ["scripts/update_stations"]
+
+[lint]
+select = [
+    "ASYNC",
+    "B",
+    "C4",
+    "C90",
+    "D",
+    "E",
+    "F",
+    "I",
+    "ISC",
+    "N",
+    "PTH",
+    "RUF",
+    "S",
+    "SIM",
+    "UP",
+    "W",
+]
+ignore = [
+    "D203", # Conflicts with D211
+    "D213", # Conflicts with D212
+    "E501", # Handled by the formatter
+]
+
+[lint.mccabe]
+max-complexity = 15
+
+[lint.per-file-ignores]
+"tests/*" = ["S101"]
+"scripts/*" = ["D102", "S310"]

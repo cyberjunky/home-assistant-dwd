@@ -1,0 +1,164 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Diese Station ist bereits konfiguriert.",
+      "reconfigure_successful": "Die Station wurde geändert."
+    },
+    "error": {
+      "cannot_connect": "Der Server des DWD ist nicht erreichbar. Versuche es später erneut.",
+      "invalid_station_id": "Eine Stations-ID besteht aus 3 bis 5 Buchstaben und Ziffern, zum Beispiel 10738.",
+      "station_not_found": "Der DWD hat für diese Station weder Messwerte noch eine Vorhersage."
+    },
+    "step": {
+      "user": {
+        "title": "Station suchen",
+        "description": "Wähle den Ort, für den du das Wetter möchtest. Der nächste Schritt zeigt die Stationen in der Umgebung.\n\nDie Daten stammen vom Open-Data-Server des Deutschen Wetterdienstes und unterliegen [dessen Nutzungsbedingungen]({terms_url}).",
+        "data": {
+          "location": "Ort"
+        },
+        "data_description": {
+          "location": "Wird nur für die Suche nach Stationen verwendet und weder gespeichert noch an den DWD gesendet."
+        }
+      },
+      "reconfigure": {
+        "title": "Andere Station suchen",
+        "description": "Wähle den Ort, für den du das Wetter möchtest. Der nächste Schritt zeigt die Stationen in der Umgebung.\n\nDie Daten stammen vom Open-Data-Server des Deutschen Wetterdienstes und unterliegen [dessen Nutzungsbedingungen]({terms_url}).",
+        "data": {
+          "location": "Ort"
+        },
+        "data_description": {
+          "location": "Wird nur für die Suche nach Stationen verwendet und weder gespeichert noch an den DWD gesendet."
+        }
+      },
+      "station": {
+        "title": "Station auswählen",
+        "description": "Die am besten passende Station ist vorausgewählt. Berücksichtigt werden Entfernung, Höhe und ob die Station das Wetter misst oder nur eine Vorhersage hat.",
+        "data": {
+          "station_id": "Station"
+        },
+        "data_description": {
+          "station_id": "Wähle eine Station aus der Liste oder gib die ID einer anderen DWD-Station ein."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "current_weather": "Quelle für das aktuelle Wetter"
+        },
+        "data_description": {
+          "current_weather": "Gilt für die Wetter-Entität. Die Sensoren zeigen immer die Messwerte der Station."
+        }
+      }
+    }
+  },
+  "selector": {
+    "current_weather": {
+      "options": {
+        "automatic": "Messwerte, ergänzt durch die Vorhersage",
+        "measurement": "Nur Messwerte",
+        "forecast": "Nur die Vorhersage"
+      }
+    },
+    "forecast_type": {
+      "options": {
+        "daily": "Täglich",
+        "hourly": "Stündlich"
+      }
+    },
+    "station": {
+      "options": {
+        "forecast_only": "nur Vorhersage"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cloud_base": {
+        "name": "Wolkenuntergrenze"
+      },
+      "cloud_coverage": {
+        "name": "Bewölkung"
+      },
+      "dew_point": {
+        "name": "Taupunkt"
+      },
+      "fog_probability": {
+        "name": "Nebelwahrscheinlichkeit"
+      },
+      "forecast_issued": {
+        "name": "Vorhersage erstellt"
+      },
+      "freezing_rain_probability": {
+        "name": "Wahrscheinlichkeit für gefrierenden Regen"
+      },
+      "global_radiation": {
+        "name": "Globalstrahlung"
+      },
+      "ground_temperature": {
+        "name": "Bodentemperatur"
+      },
+      "measured": {
+        "name": "Letzte Messung"
+      },
+      "next_precipitation": {
+        "name": "Nächster Niederschlag"
+      },
+      "precipitation": {
+        "name": "Niederschlag letzte Stunde"
+      },
+      "precipitation_24h": {
+        "name": "Niederschlag letzte 24 Stunden"
+      },
+      "precipitation_next_24h": {
+        "name": "Niederschlag nächste 24 Stunden"
+      },
+      "precipitation_probability": {
+        "name": "Niederschlagswahrscheinlichkeit"
+      },
+      "snow_depth": {
+        "name": "Schneehöhe"
+      },
+      "snow_probability": {
+        "name": "Schneewahrscheinlichkeit"
+      },
+      "sunshine": {
+        "name": "Sonnenschein letzte Stunde"
+      },
+      "thunderstorm_probability": {
+        "name": "Gewitterwahrscheinlichkeit"
+      },
+      "visibility": {
+        "name": "Sichtweite"
+      },
+      "water_temperature": {
+        "name": "Wassertemperatur"
+      },
+      "wind_gust": {
+        "name": "Windböen"
+      }
+    }
+  },
+  "exceptions": {
+    "station_not_found": {
+      "message": "Der DWD hat für die Station {station_id} weder Messwerte noch eine Vorhersage."
+    },
+    "update_failed": {
+      "message": "Messwerte und Vorhersage der Station {station_id} konnten nicht vom DWD abgerufen werden."
+    }
+  },
+  "services": {
+    "get_forecasts_extra": {
+      "name": "Zusätzliche Vorhersagedaten abrufen",
+      "description": "Ruft Vorhersagewerte ab, die in der normalen Wettervorhersage fehlen, zum Beispiel Sonnenschein, Globalstrahlung und Gewitterwahrscheinlichkeit.",
+      "fields": {
+        "type": {
+          "name": "Vorhersagetyp",
+          "description": "Ob die Werte pro Stunde oder pro Tag zurückgegeben werden."
+        }
+      }
+    }
+  }
+}
