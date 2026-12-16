@@ -38,10 +38,6 @@ Download the integration and restart Home Assistant.
 
 Copy the `custom_components/dwd` folder to your `<config>/custom_components/` directory and restart Home Assistant.
 
-### Coming from hg1337/homeassistant-dwd
-
-Both integrations use the domain `dwd`, so they cannot be installed side by side, and existing entries are not migrated. Remove the old integration's entries and its download first, then install this one.
-
 ## Configuration
 
 [![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=dwd)
