@@ -6,5 +6,5 @@ pytest
 pytest-cov
 pytest-homeassistant==2026.12.2
 pyupgrade==3.22.0
-ruff==0.17.6
+ruff==0.17.7
 vulture==2.16
