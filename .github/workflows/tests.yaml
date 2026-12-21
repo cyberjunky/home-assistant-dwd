@@ -25,6 +25,8 @@ jobs:
         run: |
           uv venv --python 3.14
           uv pip install -r requirements.txt -r requirements_lint.txt
+          # In the version this Home Assistant was released with: a newer habluetooth broke every test
+          uv pip install "$(grep '^habluetooth==' .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt)"
 
       - name: Lint
         run: |
